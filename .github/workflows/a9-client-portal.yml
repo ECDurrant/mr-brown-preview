@@ -8,7 +8,7 @@ on:
 
 jobs:
   portal-source-update:
-    uses: ECDurrant/A9-Web-Ecosystem/.github/workflows/client-portal-sync.yml@main
+    uses: ECDurrant/a9-client-portal-sync/.github/workflows/client-portal-sync.yml@main
     with:
       client_work_id: ${{ vars.A9_CLIENT_WORK_ID }}
       portal_project_id: ${{ vars.A9_PORTAL_PROJECT_ID }}
