@@ -1,0 +1,23 @@
+name: Keep A9 client portal updated
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  portal-source-update:
+    uses: ECDurrant/A9-Web-Ecosystem/.github/workflows/client-portal-sync.yml@main
+    with:
+      client_work_id: ${{ vars.A9_CLIENT_WORK_ID }}
+      portal_project_id: ${{ vars.A9_PORTAL_PROJECT_ID }}
+      event_kind: source_push
+      preview_url: ${{ vars.A9_CLIENT_PREVIEW_URL }}
+      site_name: ${{ vars.A9_CLIENT_SITE_NAME }}
+      client_summary: A9 updated your website build. The latest preview is ready to review.
+      current_stage: development
+      next_action: Review the latest build and send revisions or approval through your portal.
+    secrets:
+      portal_url: ${{ secrets.A9_CLIENT_PORTAL_URL }}
+      portal_sync_secret: ${{ secrets.A9_CLIENT_PORTAL_SYNC_SECRET }}
